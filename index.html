@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ♥</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Parisienne&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #fdfbf7; 
+            --main-blue: #a0d8f1; 
+            --my-melody-pink: #fcedf0; 
+            --soft-pink-outline: #ffc4d1; 
+            --text-blue: #335c7d;
+            --text-dark: #3a2226;
+            --card-bg: #ffffff;
+            
+            --font-chic: 'Parisienne', cursive;
+            --font-hand: 'Caveat', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(var(--main-blue) 2px, transparent 2px),
+                              radial-gradient(var(--my-melody-pink) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 2px solid var(--main-blue);
+            overflow: hidden;
+            position: relative;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-chic);
+            color: var(--text-blue);
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 { font-size: 4.2rem; margin-bottom: 30px; }
+        h2 { font-size: 3rem; margin-bottom: 15px; max-width: 85%; margin-left: auto; margin-right: auto; }
+        
+        p { 
+            font-family: var(--font-hand); 
+            font-size: 2rem; 
+            margin-bottom: 30px; 
+            max-width: 550px; 
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .btn {
+            background: var(--main-blue);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 30px; 
+            font-size: 1.6rem; 
+            font-family: var(--font-hand);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(160, 216, 241, 0.4);
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #89cbed;
+            transform: translateY(-2px);
+        }
+
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #e6dfd5; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 120px solid #fdfbf7;
+            z-index: 3;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 150px solid #f2ece4;
+            border-right: 150px solid #f2ece4;
+            border-bottom: 100px solid transparent;
+            border-top: 100px solid transparent;
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #eaddcf;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: -25px; 
+            left: -15px; 
+            color: #d90429;
+            font-size: 2rem;
+            z-index: 5;
+            animation: pulse 2s infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+        }
+        
+        .tap-hint {
+            font-family: var(--font-chic);
+            font-size: 2.2rem;
+            color: var(--text-blue);
+            margin-top: 45px;
+            animation: pulse 2s infinite;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hidden-box {
+            background: transparent; 
+            border: none;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .box-cover-img {
+            width: 120px; 
+            height: auto;
+            position: absolute;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .hidden-box:hover .box-cover-img { transform: scale(1.1); }
+
+        .box-content {
+            font-family: var(--font-hand);
+            opacity: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            transition: opacity 0.3s ease;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .hidden-box.revealed {
+            background: var(--bg-page);
+            border: 3px solid var(--soft-pink-outline);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .hidden-box.revealed .box-cover-img { opacity: 0; pointer-events: none; }
+        .hidden-box.revealed .box-content { opacity: 1; color: var(--text-dark); }
+
+        .pure-letter {
+            background: var(--bg-page);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #f2ece4;
+            max-width: 600px;
+            text-align: left;
+            white-space: pre-line;
+            font-family: var(--font-hand);
+            font-size: 1.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .canva-image {
+            width: 100%;
+            max-width: 650px; 
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .voucher-card {
+            background: #ffffff;
+            border: 4px double var(--soft-pink-outline);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 10px auto 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .voucher-title { font-family: var(--font-hand); font-size: 2rem; color: var(--text-blue); margin-bottom: 15px; }
+        .voucher-offer { font-family: var(--font-chic); font-size: 4rem; color: #ffc0cb; line-height: 1.1; margin-bottom: 20px; }
+        .voucher-terms { font-family: var(--font-hand); font-size: 1.6rem; color: var(--text-dark); margin-bottom: 5px; }
+
+        .character { position: absolute; width: 70px; opacity: 0.9; z-index: 10; }
+        .snoopy { top: 20px; right: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <img src="snoopy.png" alt="Snoopy" class="character snoopy" id="snoopy-img" style="display: none;">
+
+        <section id="page1" class="page active">
+            <h1>ralia's little message</h1>
+            <div class="envelope-wrapper" onclick="openEnvelope(this)">
+                <div class="envelope">
+                    <div class="envelope-flap"><div class="heart-seal">♥</div></div>
+                </div>
+                <div class="tap-hint">specially made for you!</div>
+            </div>
+        </section>
+
+        <section id="page2" class="page">
+            <h2>halo Ara,</h2>
+            <p>i know you've been working incredibly hard lately, and i know exactly how exhausting it can be. i see all your effort, even when you think no one is watching. but hey, i do!</p>
+            <p>please hang in there. take a deep breath. you are doing so much better than you think you are, sayang</p>
+            <button class="btn" onclick="goToPage(3)">next</button>
+        </section>
+
+        <section id="page3" class="page">
+            <h2>Reasons you shouldn't give up</h2>
+            <p style="margin-bottom: 40px;">tap mamel to know further</p>
+            <div class="box-container">
+                <div class="hidden-box" onclick="revealBox(this)">
+                    <img src="mymelody.png" alt="My Melody" class="box-cover-img">
+                    <span class="box-content">you have a 100% track record of surviving your hardest days. what a fighter!</span>
+                </div>
+                <div class="hidden-box" onclick="revealBox(this)">
+                    <img src="mymelody.png" alt="My Melody" class="box-cover-img">
+                    <span class="box-content">your dreams and goals are absolutely worth the effort. you can make it like you always do</span>
+                </div>
+                <div class="hidden-box" onclick="revealBox(this)">
+                    <img src="mymelody.png" alt="My Melody" class="box-cover-img">
+                    <span class="box-content">because i am right here cheering for you, every single step of the way!</span>
+                </div>
+            </div>
+            <button class="btn" onclick="goToPage(4)">read my letter</button>
+        </section>
+
+        <section id="page4" class="page">
+            <h2>my dearest Ara,</h2>
+            <div class="pure-letter">
+                    i just wanted to create this little space to remind you of how much you mean to me. 
+                
+                when things get heavy, i want you to remember that you don't have to carry it all alone, because after all, you have me. it's okay to rest, and it's okay to lean on me. 
+                
+                i am so proud of the person you are, the hard work you put in, and the kindness you show the world. keep going, sayang. i've got your back always.
+                
+                love,
+                ralia in her little castle
+            </div>
+            <button class="btn" onclick="goToPage(5)">one last thing...</button>
+        </section>
+
+        <section id="page5" class="page">
+            <img src="my-design.png" alt="A special design for you" class="canva-image">
+            <button class="btn" onclick="goToPage(6)">your present!</button>
+        </section>
+
+        <section id="page6" class="page">
+            <h2>your present from me...</h2>
+            <div class="voucher-card">
+                <div class="voucher-title">lifetime ticket of...</div>
+                <div class="voucher-offer">Unlimited Hugs<br>& Kisses</div>
+                <div class="voucher-terms">• coupon valid forever and must be redeemed in person.</div>
+            </div>
+            <button class="btn" onclick="goToPage(1)">read it all again</button>
+        </section>
+
+    </div>
+
+    <script>
+        function openEnvelope(element) {
+            if(!element.classList.contains('open')) {
+                element.classList.add('open');
+                setTimeout(() => { goToPage(2); }, 1300); 
+            }
+        }
+        function goToPage(pageNumber) {
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Logic: Hide snoopy on Page 1 (opening) AND Page 5 (Canva Design page)
+            const snoopyImg = document.getElementById('snoopy-img');
+            if (pageNumber === 1 || pageNumber === 5) {
+                snoopyImg.style.display = 'none';
+            } else {
+                snoopyImg.style.display = 'block';
+            }
+            
+            if (pageNumber === 1) {
+                document.querySelector('.envelope-wrapper').classList.remove('open');
+                document.querySelectorAll('.hidden-box').forEach(b => b.classList.remove('revealed'));
+            }
+        }
+        function revealBox(element) { element.classList.toggle('revealed'); }
+    </script>
+</body>
+</html>
